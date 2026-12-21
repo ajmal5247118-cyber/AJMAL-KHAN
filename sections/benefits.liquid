@@ -1,0 +1,75 @@
+<section class="benefits page-width" id="why-mj-tech">
+  {% for block in section.blocks %}
+    <div class="benefit" {{ block.shopify_attributes }}>
+      <span class="benefit__icon" aria-hidden="true">{{ block.settings.icon | escape }}</span>
+      <div>
+        <h2>{{ block.settings.heading | escape }}</h2>
+        <p>{{ block.settings.text | escape }}</p>
+      </div>
+    </div>
+  {% endfor %}
+</section>
+
+{% schema %}
+{
+  "name": "Why shop with us",
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon or symbol",
+          "default": "✦"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Carefully selected"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Description",
+          "default": "Quality tech, chosen with care."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Why shop with us",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "✦",
+            "heading": "Quality you can trust",
+            "text": "Thoughtfully selected laptops from brands you know."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "↗",
+            "heading": "Here to help",
+            "text": "Real support to help you find the right fit."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "⌂",
+            "heading": "Ready for everyday",
+            "text": "Reliable tech for work, study, and everything after."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

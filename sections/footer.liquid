@@ -1,0 +1,47 @@
+<footer class="site-footer">
+  <div class="page-width">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="{{ routes.root_url }}">
+          <span class="brand__mark" aria-hidden="true">MJ</span>
+          <span class="brand__name">{{ shop.name | default: 'MJ Tech Solution' | escape }}</span>
+        </a>
+        <p>Good tech makes room for great things.</p>
+      </div>
+      <div class="footer-links">
+        {% if section.settings.menu != blank %}
+          <h2>{{ section.settings.menu.title | default: 'Explore' | escape }}</h2>
+          {% for link in section.settings.menu.links %}
+            <a href="{{ link.url }}">{{ link.title | escape }}</a>
+          {% endfor %}
+        {% else %}
+          <h2>Explore</h2>
+          <a href="{{ routes.all_products_collection_url }}">Shop laptops</a>
+          <a href="/pages/contact">Contact us</a>
+        {% endif %}
+      </div>
+      <div class="footer-contact">
+        <h2>Need a hand?</h2>
+        <p>Questions about finding the right laptop? We’re happy to help.</p>
+        {% if shop.email != blank %}<a href="mailto:{{ shop.email }}">{{ shop.email }}</a>{% endif %}
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | default: 'MJ Tech Solution' | escape }}</span>
+      <span>Made for what’s next.</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Footer menu"
+    }
+  ]
+}
+{% endschema %}

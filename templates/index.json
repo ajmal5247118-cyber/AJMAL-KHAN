@@ -1,0 +1,52 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "benefits": {
+      "type": "benefits",
+      "blocks": {
+        "benefit1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "✦",
+            "heading": "Quality you can trust",
+            "text": "Thoughtfully selected laptops from brands you know."
+          }
+        },
+        "benefit2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "↗",
+            "heading": "Here to help",
+            "text": "Real support to help you find the right fit."
+          }
+        },
+        "benefit3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "⌂",
+            "heading": "Ready for everyday",
+            "text": "Reliable tech for work, study, and everything after."
+          }
+        }
+      },
+      "block_order": [
+        "benefit1",
+        "benefit2",
+        "benefit3"
+      ],
+      "settings": {}
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "benefits",
+    "featured"
+  ]
+}
