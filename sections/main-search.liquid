@@ -1,0 +1,50 @@
+<section class="page-width collection-page">
+  <div class="collection-heading">
+    <p class="eyebrow">FIND YOUR NEXT LAPTOP</p>
+    <h1>Search</h1>
+  </div>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+    <label for="SearchInput">Search products</label>
+    <div>
+      <input id="SearchInput" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Try a brand or model">
+      <button class="button button--primary" type="submit">Search</button>
+    </div>
+  </form>
+  {% if search.performed %}
+    <p class="search-count">{{ search.results_count }} results for “{{ search.terms | escape }}”</p>
+    {% paginate search.results by 12 %}
+      <div class="product-grid">
+        {% for item in search.results %}
+          {% if item.object_type == 'product' %}
+            <a class="product-card" href="{{ item.url }}">
+              <div class="product-card__image">
+                {% if item.featured_image != blank %}
+                  {{ item.featured_image | image_url: width: 720 | image_tag: widths: '240, 360, 540, 720', loading: 'lazy', alt: item.featured_image.alt | default: item.title }}
+                {% else %}
+                  <span class="product-card__empty">MJ Tech</span>
+                {% endif %}
+              </div>
+              <div class="product-card__details"><h2>{{ item.title | escape }}</h2><span>{{ item.price | money }}</span></div>
+            </a>
+          {% endif %}
+        {% else %}
+          <p>No products found. Try another search.</p>
+        {% endfor %}
+      </div>
+      {% if paginate.pages > 1 %}
+        <nav class="pagination" aria-label="Pagination">
+          {% if paginate.previous %}<a href="{{ paginate.previous.url }}">Previous</a>{% endif %}
+          <span>Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+          {% if paginate.next %}<a href="{{ paginate.next.url }}">Next</a>{% endif %}
+        </nav>
+      {% endif %}
+    {% endpaginate %}
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Search results",
+  "settings": []
+}
+{% endschema %}

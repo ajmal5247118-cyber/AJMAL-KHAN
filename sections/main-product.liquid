@@ -1,0 +1,66 @@
+<section class="page-width product-page">
+  <div class="product-page__media">
+    {% if product.featured_image != blank %}
+      {{ product.featured_image | image_url: width: 1400 | image_tag: widths: '480, 720, 960, 1200, 1400', sizes: '(min-width: 800px) 55vw, 100vw', alt: product.featured_image.alt | default: product.title }}
+    {% else %}
+      <div class="product-page__empty">MJ Tech</div>
+    {% endif %}
+  </div>
+  <div class="product-page__details">
+    {% if product.vendor != blank %}<p class="eyebrow">{{ product.vendor | escape }}</p>{% endif %}
+    <h1>{{ product.title | escape }}</h1>
+    {% if product.description != blank %}
+      <div class="product-page__description">{{ product.description }}</div>
+    {% endif %}
+    {% assign current_variant = product.selected_or_first_available_variant %}
+    <p class="product-page__price" id="ProductPrice-{{ section.id }}" aria-live="polite">{{ current_variant.price | money }}</p>
+    {% form 'product', product, class: 'product-form' %}
+      {% if product.has_only_default_variant == false %}
+        <label for="VariantSelect-{{ section.id }}">Options</label>
+        <select id="VariantSelect-{{ section.id }}" name="id">
+          {% for variant in product.variants %}
+            <option value="{{ variant.id }}" data-price="{{ variant.price | money | escape }}" data-available="{{ variant.available }}"{% if variant.id == current_variant.id %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>
+              {{ variant.title | escape }}{% unless variant.available %} - Sold out{% endunless %}
+            </option>
+          {% endfor %}
+        </select>
+      {% else %}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+      {% endif %}
+      <label for="Quantity-{{ section.id }}">Quantity</label>
+      <input id="Quantity-{{ section.id }}" type="number" name="quantity" min="1" value="1">
+      <button class="button button--primary product-form__submit" type="submit"{% unless current_variant.available %} disabled{% endunless %}>
+        <span data-product-submit-label>{% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+      {{ form | payment_button }}
+    {% endform %}
+    <p class="product-page__reassurance">Secure checkout · Friendly support from MJ Tech Solution</p>
+  </div>
+</section>
+
+{% if product.has_only_default_variant == false %}
+  <script>
+    (() => {
+      const variantSelect = document.getElementById('VariantSelect-{{ section.id }}');
+      const price = document.getElementById('ProductPrice-{{ section.id }}');
+      const submit = document.querySelector('#shopify-section-{{ section.id }} .product-form__submit');
+      const submitLabel = submit && submit.querySelector('[data-product-submit-label]');
+      if (!variantSelect || !price || !submit || !submitLabel) return;
+      variantSelect.addEventListener('change', () => {
+        const selected = variantSelect.selectedOptions[0];
+        price.textContent = selected.dataset.price;
+        const available = selected.dataset.available === 'true';
+        submit.disabled = !available;
+        submitLabel.textContent = available ? 'Add to cart' : 'Sold out';
+      });
+    })();
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Product information",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,110 @@
+<section class="hero">
+  <div class="page-width hero__grid">
+    <div class="hero__copy">
+      {% if section.settings.eyebrow != blank %}
+        <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      <h1>{{ section.settings.heading | escape }}</h1>
+      <p class="hero__text">{{ section.settings.text | escape }}</p>
+      <div class="hero__actions">
+        {% if section.settings.button_label != blank %}
+          <a class="button button--primary" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }} <span aria-hidden="true">&rarr;</span></a>
+        {% endif %}
+        {% if section.settings.secondary_label != blank %}
+          <a class="button button--text" href="{{ section.settings.secondary_link | default: routes.all_products_collection_url }}">{{ section.settings.secondary_label | escape }}</a>
+        {% endif %}
+      </div>
+      <div class="hero__note"><span class="status-dot"></span> {{ section.settings.note | escape }}</div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__glow"></div>
+      {% if section.settings.product != blank and section.settings.product.featured_image != blank %}
+        <a class="hero-product-image" href="{{ section.settings.product.url }}" aria-label="{{ section.settings.product.title | escape }}">
+          {{ section.settings.product.featured_image | image_url: width: 1200 | image_tag: widths: '480, 720, 960, 1200', sizes: '(min-width: 900px) 50vw, 100vw', alt: section.settings.product.featured_image.alt | default: section.settings.product.title }}
+        </a>
+        <div class="hero-product-card">
+          <span class="hero-product-card__label">FEATURED LAPTOP</span>
+          <a href="{{ section.settings.product.url }}">{{ section.settings.product.title | escape }}</a>
+          <strong>{{ section.settings.product.price | money }}</strong>
+        </div>
+      {% else %}
+        <div class="laptop-art" role="img" aria-label="Illustration of a laptop">
+          <div class="laptop-art__screen"><span class="laptop-art__logo">MJ<span>.</span></span><span class="laptop-art__line"></span></div>
+          <div class="laptop-art__base"></div>
+        </div>
+        <div class="hero-product-card hero-product-card--placeholder">
+          <span class="hero-product-card__label">YOUR NEXT LAPTOP</span>
+          <strong>Built for what’s next.</strong>
+          <span>Explore the collection</span>
+        </div>
+      {% endif %}
+      <span class="hero__orbit hero__orbit--one"></span>
+      <span class="hero__orbit hero__orbit--two"></span>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Laptop hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "TECH THAT MOVES WITH YOU"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Meet your next great idea."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description",
+      "default": "Find the right laptop for big plans, everyday work, and everything in between. Thoughtfully chosen. Ready for the real world."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Primary button label",
+      "default": "Shop laptops"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary link label",
+      "default": "Why MJ Tech?"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary link"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Small note",
+      "default": "Carefully selected. Customer-first support."
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Featured product"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Laptop hero"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,49 @@
+<section class="page-width collection-page">
+  <div class="collection-heading">
+    <p class="eyebrow">THE MJ TECH LINEUP</p>
+    <h1>{{ collection.title | escape }}</h1>
+    {% if collection.description != blank %}<div class="collection-description">{{ collection.description }}</div>{% endif %}
+  </div>
+  {% paginate collection.products by 12 %}
+    {% if collection.products_count > 0 %}
+      <div class="product-grid">
+        {% for product in collection.products %}
+          <a class="product-card" href="{{ product.url }}">
+            <div class="product-card__image">
+              {% if product.featured_image != blank %}
+                {{ product.featured_image | image_url: width: 720 | image_tag: widths: '240, 360, 540, 720', sizes: '(min-width: 900px) 25vw, (min-width: 600px) 50vw, 100vw', loading: 'lazy', alt: product.featured_image.alt | default: product.title }}
+              {% else %}
+                <span class="product-card__empty">MJ Tech</span>
+              {% endif %}
+              {% unless product.available %}<span class="product-card__badge">Sold out</span>{% endunless %}
+            </div>
+            <div class="product-card__details">
+              <h2>{{ product.title | escape }}</h2>
+              <span>{{ product.price | money }}</span>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+      {% if paginate.pages > 1 %}
+        <nav class="pagination" aria-label="Pagination">
+          {% if paginate.previous %}<a href="{{ paginate.previous.url }}">Previous</a>{% endif %}
+          <span>Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+          {% if paginate.next %}<a href="{{ paginate.next.url }}">Next</a>{% endif %}
+        </nav>
+      {% endif %}
+    {% else %}
+      <div class="empty-collection">
+        <div class="empty-collection__symbol" aria-hidden="true">MJ</div>
+        <div><h2>No laptops here just yet.</h2><p>Check back soon or browse the rest of the store.</p></div>
+        <a class="button button--dark" href="{{ routes.all_products_collection_url }}">Browse all products <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    {% endif %}
+  {% endpaginate %}
+</section>
+
+{% schema %}
+{
+  "name": "Collection products",
+  "settings": []
+}
+{% endschema %}
